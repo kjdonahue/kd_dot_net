@@ -146,13 +146,17 @@ STATIC_ROOT = os.path.join(BASE_DIR,'static')
 MEDIA_URL = 'media/'
 MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 
-# imagefit configuration
-# https://github.com/vinyll/django-imagefit
-IMAGEFIT_ROOT = '' #will this work?
+# imagefit resolves resize URLs as filesystem paths under this root.
+# The template filter passes `/media/...`, so this must be BASE_DIR — an
+# empty string only works if gunicorn's cwd happens to be the project root.
+IMAGEFIT_ROOT = str(BASE_DIR)
 IMAGEFIT_PRESETS = {
     'frontpage-hd': {'width': 1920, 'height': 1280},
     'frontpage-tile': { 'width': 600, 'height': 400},
-    'blog-card-tile': {'width': 600, 'height': 450}
+    'blog-card-tile': {'width': 600, 'height': 450},
+    # thumbnail() fits inside the box, so a square preset keeps aspect ratio
+    'blog-hero': {'width': 1600, 'height': 1600},
+    'blog-inline': {'width': 1200, 'height': 1200},
 }
 # enable/disable server cache
 IMAGEFIT_CACHE_ENABLED = True

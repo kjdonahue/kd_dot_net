@@ -1,40 +1,19 @@
 {% load imagefit %}
 
 {% for post in posts %}
-<div class="description-card blog-card">
-    <div class="card-body">
-        <div class="row g-0">
-            <div class="col-md-5">
-                <div class="ratio ratio-16x9">
-                    <!-- featured image --> 
-                    <img src="{{ post.image.url|resize:'blog-card-tile' }}" class="rounded featured-image-list" alt="{{post.title}}">
-                </div>
-            </div>
-            <div class="col-md-7 ps-md-3 pt-3 pt-md-0 d-flex flex-column">
-                    
-                    <h2 class="card-title h5">
-                            <a href="{{ post.get_absolute_url }}">
-                            {{ post.title }}
-                            </a>
-                    </h2>
-                    <div class="text-muted">
-                        <small>
-                            Published {{ post.publish.date }} by <strong>{{ post.author }}</strong>
-                        </small>
-                    </div>
-                    
-                    
-                    <p class="card-text mb-auto py-2">{{ post.body|safe|striptags|truncatechars:500 }}</p>
-                    
-                
-            
-                    <div>
-                        <a href="{{ post.get_absolute_url }}" class="btn btn-primary btn-sm">Read more</a>
-                    </div>
-            
-            </div>
-        </div>
+<article class="post-card">
+    <a class="post-card-image" href="{{ post.get_absolute_url }}">
+        <img src="{{ post.image.url|resize:'blog-card-tile' }}" alt="{{ post.title }}" loading="lazy" decoding="async">
+    </a>
+    <div class="post-card-body">
+        <p class="post-meta">{{ post.publish|date:"F j, Y" }}</p>
+        <h2>
+            <a href="{{ post.get_absolute_url }}">{{ post.title }}</a>
+        </h2>
+        <p class="post-excerpt">{{ post.body|striptags|truncatewords:42 }}</p>
+        <a class="read-more" href="{{ post.get_absolute_url }}">Continue reading</a>
     </div>
-</div>
-
+</article>
+{% empty %}
+<p class="blog-empty">No posts yet. The next ride is still being written.</p>
 {% endfor %}

@@ -1,21 +1,17 @@
 {% if page.has_other_pages %}
-  <ul class="pagination mt-3 mb-0 justify-content-center post-list-pagination">
+<nav class="blog-pagination" aria-label="Blog pages">
     {% if page.has_previous %}
-      <li class="page-item"><a class="page-link" href="?page={{ page.previous_page_number }}">&laquo;</a></li>
-    {% else %}
-      <li class="disabled page-item"><span class="page-link">&laquo;</span></li>
+        <a href="?page={{ page.previous_page_number }}" aria-label="Previous page">&laquo;</a>
     {% endif %}
     {% for i in page.paginator.page_range %}
-      {% if page.number == i %}
-        <li class="active page-item"><span class="page-link">{{ i }}</span></li>
-      {% else %}
-        <li class="page-item"><a class="page-link" href="?page={{ i }}">{{ i }}</a></li>
-      {% endif %}
+        {% if page.number == i %}
+            <span class="current" aria-current="page">{{ i }}</span>
+        {% else %}
+            <a href="?page={{ i }}">{{ i }}</a>
+        {% endif %}
     {% endfor %}
     {% if page.has_next %}
-      <li class="page-item"><a class="page-link" href="?page={{ page.next_page_number }}">&raquo;</a></li>
-    {% else %}
-      <li class="disabled page-item"><span class="page-link">&raquo;</span></li>
+        <a href="?page={{ page.next_page_number }}" aria-label="Next page">&raquo;</a>
     {% endif %}
-  </ul>
+</nav>
 {% endif %}

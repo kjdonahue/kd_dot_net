@@ -38,14 +38,10 @@ def post_detail(request, post):
     next_post = posts_after.last()
     prev_post = posts_before.first()
 
-    # If the post exists, find its URL.  Else just stay on the same page
-    next_post_url = post.get_absolute_url() + '#' if next_post == None else next_post.get_absolute_url()
-    prev_post_url = post.get_absolute_url() + '#' if prev_post == None else prev_post.get_absolute_url()
-
     return render(request, 'blog/post_detail.html', {
         'post': post,
-        'next_post_url': next_post_url,
-        'prev_post_url': prev_post_url,
+        'next_post': next_post,
+        'prev_post': prev_post,
         'nav_type': 'thin',
         'content_style': 'post-detail has-background'
     })

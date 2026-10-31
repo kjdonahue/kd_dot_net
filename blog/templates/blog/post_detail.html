@@ -1,41 +1,45 @@
 {% extends 'kd_dot_net/base.html' %}
 
-{% load static %}
+{% load static imagefit blog_images %}
 
 {% block additional_head %}
-<link href="{% static 'kd_dot_net/styles/cardDisplay.css' %}" type="text/css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
 <link href="{% static 'kd_dot_net/styles/blog.css' %}" type="text/css" rel="stylesheet">
 {% endblock additional_head %}
 
-{% block title %} - The Great Divide: {{post.title}}{% endblock title %}
+{% block title %} - The Great Divide: {{ post.title }}{% endblock title %}
+
 {% block content %}
-<div class="article description-card">
-    <div class="scrollpane">
-        <article>
-            <figure class="header-image">
-                <img src="{{ post.image.url }}" alt="{{post.title}}">
-            </figure>
-            <div class="mt-3">
-                <h1>{{post.title}}</h1>
-                <p class="text-muted">
-                    Published {{ post.publish.date }} by <strong>{{ post.author }}</strong>
-                </p>
-            </div>
-            <div class="article-body">
-                    {{post.body|safe}}
-            </div>
-        </article>
+<article class="blog-shell post">
+    <header class="post-header">
+        <p class="blog-kicker"><a href="{% url 'blog:blog' %}">The Great Divide</a></p>
+        <h1>{{ post.title }}</h1>
+        <p class="post-meta">{{ post.publish|date:"F j, Y" }}</p>
+    </header>
+
+    <figure class="post-hero">
+        <img src="{{ post.image.url|resize:'blog-hero' }}" alt="{{ post.title }}">
+    </figure>
+
+    <div class="article-body">
+        {{ post.body|resize_html_images:'blog-inline' }}
     </div>
-    <div class="next-post-card">
-        <ul class="pagination justify-content-center">
-            <li class="page-item">
-                <a class="page-link" href="{{ prev_post_url }}">&laquo; Previous post</a>
-            </li>
-            <li class="page-item">
-                <a class="page-link" href="{{ next_post_url }}">Next post &raquo;</a>
-            </li>
-        </ul>
-    </div>
-</div>
- 
+
+    <nav class="post-nav" aria-label="Post navigation">
+        {% if prev_post %}
+            <a class="post-nav-link prev" href="{{ prev_post.get_absolute_url }}">
+                <span class="post-nav-label">Previous</span>
+                <span class="post-nav-title">{{ prev_post.title }}</span>
+            </a>
+        {% else %}
+            <span class="post-nav-link placeholder"></span>
+        {% endif %}
+        {% if next_post %}
+            <a class="post-nav-link next" href="{{ next_post.get_absolute_url }}">
+                <span class="post-nav-label">Next</span>
+                <span class="post-nav-title">{{ next_post.title }}</span>
+            </a>
+        {% endif %}
+    </nav>
+</article>
 {% endblock content %}
