@@ -1,0 +1,48 @@
+.field-body > div {
+    display: block;
+}
+
+.aligned .field-body label {
+    display: block;
+    float: none;
+    width: auto;
+    margin-bottom: .5rem;
+}
+
+.field-body .jodit-container,
+.field-body textarea {
+    box-sizing: border-box;
+    clear: both;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.field-body .jodit-wysiwyg {
+    padding: 1rem;
+    color: #252321;
+    background: white;
+    font: 1rem/1.6 system-ui, sans-serif;
+    overflow-wrap: anywhere;
+}
+
+.field-body .jodit-wysiwyg img {
+    max-width: 100%;
+    height: auto;
+}
+
+.jodit-dialog__panel,
+.jodit-popup {
+    max-width: calc(100vw - 1rem);
+}
+
+@media (max-width: 767px) {
+    .aligned .form-row.field-body > div {
+        display: block;
+        width: 100%;
+    }
+
+    .field-body .jodit-toolbar-button__button {
+        min-height: 44px;
+    }
+}

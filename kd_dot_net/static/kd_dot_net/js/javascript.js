@@ -1,26 +1,20 @@
 function setOverlayPhotoSrc(id) {
-    let existingPhoto = document.getElementById('enlargedPhoto');
-    let photoParent = document.querySelector('div.photoContainer');
-
-    if (existingPhoto) {
-        existingPhoto.remove();
-    }
-
-    $.ajax({
-        url: '/photo/full/' + id,
-        dataType: 'html',
-        success: (data, status, xhr) => {
-            photoParent.insertAdjacentHTML('beforeend', data);
-            $('body').find($('#overlay-photo')).fadeIn(400);
-        }
-    })
+    const tile = document.getElementById(id);
+    const photo = new Image();
+    photo.id = 'enlargedPhoto';
+    photo.alt = tile.alt;
+    photo.sizes = '60vw';
+    photo.srcset = tile.srcset;
+    photo.src = tile.src;
+    document.querySelector('.photoContainer').replaceChildren(photo);
+    $('#overlay-photo').stop(true).fadeIn(400);
 }
 
 // function to reset the selected overlay photo and its info to empty.
 // Without this, we would get a flash of an empty img tag on fadeOut of the selectedPhoto.
 function clearVals() {
     state.selectedPhotoIndex = null;
-    setOverlayPhotoSrc('');
+    document.querySelector('.photoContainer').replaceChildren();
 }
 
 function minimizePhoto() {

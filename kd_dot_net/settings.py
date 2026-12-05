@@ -54,8 +54,6 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    # imagefit for resizing images on render
-    'imagefit'
 ]
 
 MIDDLEWARE = [
@@ -145,17 +143,6 @@ STATIC_ROOT = os.path.join(BASE_DIR,'static')
 # Media files
 MEDIA_URL = 'media/'
 MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
-
-# imagefit configuration
-# https://github.com/vinyll/django-imagefit
-IMAGEFIT_ROOT = '' #will this work?
-IMAGEFIT_PRESETS = {
-    'frontpage-hd': {'width': 1920, 'height': 1280},
-    'frontpage-tile': { 'width': 600, 'height': 400},
-    'blog-card-tile': {'width': 600, 'height': 450}
-}
-# enable/disable server cache
-IMAGEFIT_CACHE_ENABLED = True
 
 # CKEditor upload path
 # https://www.codesnail.com/integrating-ckeditor-in-django-admin-and-rendering-html-in-a-template-django-blog-4/

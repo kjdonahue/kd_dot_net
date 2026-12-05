@@ -4,7 +4,7 @@ from .models import Post
 
 # Create your views here.
 def blog(request):
-    posts = Post.published.all()
+    posts = Post.published.select_related('author')
     
     paginator = Paginator(posts, 5) # 5 posts per page
     page = request.GET.get('page')

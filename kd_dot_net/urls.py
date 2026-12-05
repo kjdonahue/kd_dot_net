@@ -19,6 +19,7 @@ from django.conf.urls.static import static
 from django.conf import settings
 
 from . import views
+from image_gallery.previews import legacy_preview, preview
 
 #app_name = 'kd_dot_net'
 urlpatterns = [
@@ -33,7 +34,8 @@ urlpatterns = [
     #ckeditor shit
     re_path(r'^ckeditor/', include('ckeditor_uploader.urls')),
 
-    #imagefit urls
-    re_path(r'^imagefit/', include('imagefit.urls'))
+    path('media-preview/<int:width>/<path:name>', preview, name='media-preview'),
+    re_path(r'^imagefit/resize/(?P<preset>frontpage-hd|frontpage-tile|blog-card-tile)/+media/(?P<name>.+)$',
+            legacy_preview),
     
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

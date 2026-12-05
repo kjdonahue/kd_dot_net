@@ -1,40 +1,21 @@
-{% load imagefit %}
-
-{% for post in posts %}
-<div class="description-card blog-card">
-    <div class="card-body">
-        <div class="row g-0">
-            <div class="col-md-5">
-                <div class="ratio ratio-16x9">
-                    <!-- featured image --> 
-                    <img src="{{ post.image.url|resize:'blog-card-tile' }}" class="rounded featured-image-list" alt="{{post.title}}">
+{% load photos journal %}
+<div class="journal-grid">
+    {% for post in posts %}
+        <article class="journal-card{% if forloop.first %} journal-card-lead{% endif %}">
+            {% if post.image %}
+                <div class="journal-photo">
+                    <img {% photo_attrs post.image '(max-width: 680px) 94vw, (max-width: 1150px) 50vw, 37rem' %}
+                         alt="" decoding="async" {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>
                 </div>
+            {% endif %}
+            <div class="journal-copy">
+                <p class="journal-byline"><time datetime="{{ post.publish|date:'c' }}">{{ post.publish|date:"M j, Y" }}</time> · {{ post.author }}</p>
+                <h2><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h2>
+                <p class="journal-excerpt">{{ post.body|excerpt|truncatewords:35 }}</p>
+                <span class="journal-read" aria-hidden="true">Read post <span>→</span></span>
             </div>
-            <div class="col-md-7 ps-md-3 pt-3 pt-md-0 d-flex flex-column">
-                    
-                    <h2 class="card-title h5">
-                            <a href="{{ post.get_absolute_url }}">
-                            {{ post.title }}
-                            </a>
-                    </h2>
-                    <div class="text-muted">
-                        <small>
-                            Published {{ post.publish.date }} by <strong>{{ post.author }}</strong>
-                        </small>
-                    </div>
-                    
-                    
-                    <p class="card-text mb-auto py-2">{{ post.body|safe|striptags|truncatechars:500 }}</p>
-                    
-                
-            
-                    <div>
-                        <a href="{{ post.get_absolute_url }}" class="btn btn-primary btn-sm">Read more</a>
-                    </div>
-            
-            </div>
-        </div>
-    </div>
+        </article>
+    {% empty %}
+        <p>No posts have been published yet.</p>
+    {% endfor %}
 </div>
-
-{% endfor %}

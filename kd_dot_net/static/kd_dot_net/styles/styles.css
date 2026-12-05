@@ -53,6 +53,10 @@ body {
     text-align: center;
 }
 
+#gallery img {
+    height: auto;
+}
+
 #gallery ul.uniform li {
     width: 33.33%;
     padding-bottom: 1rem;

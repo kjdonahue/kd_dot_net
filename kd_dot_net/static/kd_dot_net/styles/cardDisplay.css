@@ -6,9 +6,3 @@
     margin: 8vh auto 0 auto;
     font-family: 'Ubuntu Mono', monospace;
 }
-
-.description-card.blog-card {
-    max-width: 80rem;
-    border-color: #561930;
-    border-radius: 0.5em;
-}

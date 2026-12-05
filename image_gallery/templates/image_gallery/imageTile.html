@@ -1,3 +1,4 @@
-{% load imagefit %}
-
-<img src="{{ image.imageSource.url|resize:'frontpage-tile'}}" alt="{{ image.altText }}" id="{{ image.id }}" onclick="enlargePhoto(...arguments)">
+{% load photos %}
+<img {% if display_type == 'ragged' %}{% photo_attrs image.imageSource '(max-width: 800px) 98vw, 17.5vw' 480 %}{% else %}{% photo_attrs image.imageSource '(max-width: 800px) 98vw, 23vw' 480 %}{% endif %}
+     alt="{{ image.altText|default_if_none:'' }}" id="{{ image.id }}" onclick="enlargePhoto(event)"
+     decoding="async" {% if forloop.counter > 3 %}loading="lazy"{% endif %}>

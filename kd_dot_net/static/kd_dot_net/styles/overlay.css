@@ -29,6 +29,8 @@
 }
 
 .photoContainer img {
+    width: auto;
+    height: auto;
     background-color: white;
     padding: .5rem;
     /* this works to contain large photos regardless of portrait or landscape, but if they are small idk */

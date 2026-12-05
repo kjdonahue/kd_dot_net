@@ -1,3 +1,2 @@
-{% load imagefit %}
-
-<img src="{{ image.imageSource.url|resize:'frontpage-hd'}}" alt="{{ image.altText }}" id="enlargedPhoto">
+{% load photos %}
+<img {% photo_attrs image.imageSource '60vw' 1440 %} alt="{{ image.altText|default_if_none:'' }}" id="enlargedPhoto">

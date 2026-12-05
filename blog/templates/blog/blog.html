@@ -3,7 +3,6 @@
 {% load static %}
 
 {% block additional_head %}
-<link href="{% static 'kd_dot_net/styles/cardDisplay.css' %}" type="text/css" rel="stylesheet">
 <link href="{% static 'kd_dot_net/styles/blog.css' %}" type="text/css" rel="stylesheet">
 {% endblock additional_head %}
 
@@ -11,8 +10,10 @@
 
 {% block content %}
 
-{% include "blog/post_list.html" %}
-
-{% include "blog/pagination.html" with page=posts %}
+<div class="journal-heading"><h1>The Great Divide</h1></div>
+<main class="journal-list">
+    {% include "blog/post_list.html" %}
+    {% include "blog/pagination.html" with page=posts %}
+</main>
 
 {% endblock content %}
