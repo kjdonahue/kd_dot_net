@@ -1,12 +1,15 @@
 .content.blog {
-    background: #f5f3ef;
-    color: #292623;
+    --journal-landscape: url("./pics/loch_vale.webp");
+    background-color: #35433d;
+    background-image: linear-gradient(180deg, rgba(18, 24, 22, .64), rgba(18, 24, 22, .18) 48%),
+                      var(--journal-landscape);
+    background-position: center;
+    background-attachment: fixed;
+    color: white;
 }
 
 .journal-heading {
     padding: clamp(2.5rem, 7vw, 6rem) 0 1.75rem;
-    background: linear-gradient(0deg, rgba(24, 20, 20, .78), rgba(24, 20, 20, .12)),
-                url("./pics/loch_vale-banner.webp") center 49% / cover;
 }
 
 .journal-heading h1,
@@ -17,7 +20,7 @@
 
 .journal-heading h1 {
     color: #fff;
-    font: normal clamp(2.6rem, 6vw, 5rem)/1.05 Georgia, serif;
+    font: normal clamp(2.6rem, 6vw, 5rem)/1.05 var(--font-heading);
     letter-spacing: -.045em;
 }
 
@@ -39,6 +42,7 @@
     border: 1px solid #dbd5ce;
     border-radius: .65rem;
     background: #fffdf9;
+    color: #292623;
 }
 
 .journal-card-lead {
@@ -91,7 +95,8 @@
 
 .journal-byline,
 .journal-read {
-    font: .88rem/1.4 'Ubuntu Mono', monospace;
+    font-size: .88rem;
+    line-height: 1.4;
 }
 
 .journal-byline {
@@ -101,7 +106,7 @@
 
 .journal-copy h2 {
     margin: 0;
-    font: normal clamp(1.6rem, 2.6vw, 2.25rem)/1.12 Georgia, serif;
+    font: normal clamp(1.6rem, 2.6vw, 2.25rem)/1.12 var(--font-heading);
     letter-spacing: -.025em;
 }
 
@@ -131,7 +136,7 @@
 .journal-excerpt {
     color: #4c4843;
     margin: .9rem 0 1.25rem;
-    font: 1rem/1.55 system-ui, sans-serif;
+    line-height: 1.55;
 }
 
 .journal-read {
@@ -148,6 +153,9 @@
 }
 
 @media (max-width: 680px) {
+    .content.blog {
+        --journal-landscape: url("./pics/loch_vale-mobile.webp");
+    }
     .journal-grid,
     .journal-card-lead {
         grid-template-columns: minmax(0, 1fr);
@@ -183,10 +191,6 @@ ul.pagination.post-list-pagination {
 .content.post-detail {
     background-image: url("./pics/flatirons.webp");
     background-position: top;
-}
-
-.article-body {
-    font-family: Verdana, Geneva, Tahoma, sans-serif;
 }
 
 .article-body img {
