@@ -3,11 +3,24 @@ from urllib.parse import unquote, urlsplit
 from bs4 import BeautifulSoup
 from django import template
 from django.conf import settings
+from django.templatetags.static import static
+from django.utils.html import format_html
 from django.utils.safestring import mark_safe
 
 from image_gallery.previews import photo_attributes
+from image_gallery.templatetags.photos import photo_attrs
 
 register = template.Library()
+
+FALLBACK_PHOTOS = ('patagonia', 'flatirons', 'flowers', 'loch_vale', 'dark_leaves', 'maple_leaves')
+
+
+@register.simple_tag
+def featured_photo_attrs(post, sizes, width=960):
+    if post.image and post.image.storage.exists(post.image.name):
+        return photo_attrs(post.image, sizes, width)
+    name = FALLBACK_PHOTOS[post.pk % len(FALLBACK_PHOTOS)]
+    return format_html('src="{}"', static(f'kd_dot_net/styles/pics/{name}.webp'))
 
 
 @register.filter

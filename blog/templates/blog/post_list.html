@@ -1,13 +1,11 @@
-{% load photos journal %}
+{% load journal %}
 <div class="journal-grid">
     {% for post in posts %}
         <article class="journal-card{% if forloop.first %} journal-card-lead{% endif %}">
-            {% if post.image %}
-                <div class="journal-photo">
-                    <img {% photo_attrs post.image '(max-width: 680px) 94vw, (max-width: 1150px) 50vw, 37rem' %}
-                         alt="" decoding="async" {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>
-                </div>
-            {% endif %}
+            <div class="journal-photo">
+                <img {% featured_photo_attrs post '(max-width: 680px) 94vw, (max-width: 1150px) 50vw, 37rem' %}
+                     alt="" decoding="async" {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>
+            </div>
             <div class="journal-copy">
                 <p class="journal-byline"><time datetime="{{ post.publish|date:'c' }}">{{ post.publish|date:"M j, Y" }}</time> · {{ post.author }}</p>
                 <h2><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h2>

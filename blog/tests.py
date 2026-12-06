@@ -61,3 +61,16 @@ class PostEditingTests(TestCase):
         listing = BeautifulSoup(self.client.get(reverse('blog:blog')).content, 'html.parser')
         self.assertEqual(listing.select_one('.journal-excerpt').text, 'Snow & sunshine On the pass.')
         self.assertIn('srcset', listing.select_one('.journal-photo img').attrs)
+
+    def test_missing_featured_photo_uses_same_fallback_on_card_and_post(self):
+        post = Post.objects.create(title='Trail notes', slug='trail-notes', author=self.author,
+                                   status=Post.Status.PUBLISHED, image='uploads/missing.jpg')
+        listing = BeautifulSoup(self.client.get(reverse('blog:blog')).content, 'html.parser')
+        detail = BeautifulSoup(self.client.get(post.get_absolute_url()).content, 'html.parser')
+        fallback = listing.select_one('.journal-photo img')['src']
+        self.assertTrue(fallback.startswith('/static/kd_dot_net/styles/pics/'))
+        self.assertEqual(detail.select_one('.header-image img')['src'], fallback)
+        (self.root / 'uploads').mkdir()
+        Image.new('RGB', (120, 80)).save(self.root / post.image.name)
+        restored = BeautifulSoup(self.client.get(post.get_absolute_url()).content, 'html.parser')
+        self.assertIn('/media-preview/', restored.select_one('.header-image img')['src'])
