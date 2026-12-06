@@ -1,7 +1,7 @@
 {% load journal %}
 <div class="journal-grid">
     {% for post in posts %}
-        <article class="journal-card{% if forloop.first %} journal-card-lead{% endif %}">
+        <article class="journal-card">
             <div class="journal-photo">
                 <img {% featured_photo_attrs post '(max-width: 680px) 94vw, (max-width: 1150px) 50vw, 37rem' %}
                      alt="" decoding="async" {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>
