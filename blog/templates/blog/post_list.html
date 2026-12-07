@@ -3,7 +3,7 @@
     {% for post in posts %}
         <article class="journal-card">
             <div class="journal-photo">
-                <img {% featured_photo_attrs post '(max-width: 72rem) calc(100vw - 3.25rem - 20px), calc(68.75rem - 20px)' %}
+                <img {% featured_photo_attrs post '(max-width: 72rem) calc(100vw - 3.25rem - 4px), calc(68.75rem - 4px)' %}
                      alt="" decoding="async" {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>
             </div>
             <div class="journal-copy">
